@@ -72,7 +72,7 @@ on right click with honeycomb:
     set {_mag2} to data tag "gun:mag2" of {_item}
 
     if {_mag2} <= 0:
-        play sound "sound:sound.gun.noammo" with volume 1 to {_p}
+        play sound "sound:sound.gun.noammo" with volume 1 to player
         send title "&4&lᴏᴜᴛ ᴏꜰ ᴀᴍᴍᴏ" with subtitle "&cᴘʀᴇꜱꜱ ꞯ ᴛᴏ ʀᴇʟᴏᴀᴅ!" to player for 1 seconds
         stop
 
