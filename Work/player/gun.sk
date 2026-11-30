@@ -96,6 +96,6 @@ on right click with honeycomb:
     
 # Sound
     set {_id} to data tag "gun:id" of {_item}
-    play sound "sound:sound.gun.gun%{_id}%" with volume 1 to player
+    play sound "sound:sound.gun.%{_id}%" with volume 1 to player
     
     send "pass"
