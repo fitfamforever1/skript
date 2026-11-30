@@ -106,4 +106,7 @@ on right click with honeycomb:
         
         play sound "sound:sound.gun.%{_id}%" with volume {_volume} to loop-player
             
+# Projectile
+    shoot arrow from player at speed 8
+            
     send "pass"
