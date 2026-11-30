@@ -73,6 +73,7 @@ on right click with honeycomb:
 
     if {_mag2} <= 0:
         send title "&4&lᴏᴜᴛ ᴏꜰ ᴀᴍᴍᴏ" with subtitle "&cᴘʀᴇꜱꜱ ꞯ ᴛᴏ ʀᴇʟᴏᴀᴅ!" to player for 1 seconds
+        stop
 
 # Fire Rate
 
@@ -87,7 +88,7 @@ on right click with honeycomb:
 
 # Ammo Remove
     set {_mag2} to {_mag2} - 1
-    set data tag "gun:mag2" of {_item} to {_mag2}
+    set data tag "gun:mag2" of (player's tool) to {_mag2}
     set player's tool to {_item}
     set {_mag} to data tag "gun:mag" of {_item}
     send action bar "%{_mag2}%/%{_mag}%"
