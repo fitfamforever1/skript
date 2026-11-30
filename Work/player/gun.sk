@@ -97,5 +97,13 @@ on right click with honeycomb:
 # Sound
     set {_id} to data tag "gun:id" of {_item}
     play sound "sound:sound.gun.%{_id}%" with volume 1 to player
-    
+    loop all players within 40 blocks of player:
+        set {_distance} to distance between player and loop-player
+        set {_volume} to 1 - ({_distance} / 40)
+        
+        if {_volume} < 0:
+            set {_volume} to 0
+        
+        play sound "sound:sound.gun.%{_id}%" with volume {_volume} to loop-player
+            
     send "pass"
