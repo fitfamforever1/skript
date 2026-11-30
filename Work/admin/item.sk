@@ -234,6 +234,8 @@ command /gun <text> <number>:
             set data tag "gun:mag2" of {_item} to arg-2
         else if arg-1 is "reload":
             set data tag "gun:reload" of {_item} to arg-2
+        else if arg-1 is "gun":
+            set data tag "gun:id" of {_item} to arg-2
         else:
             send "&cInvalid stat."
             stop
@@ -242,7 +244,7 @@ command /gun <text> <number>:
         send "&aSet gun:%arg-1% to %arg-2%."
         
 on tab complete of "/gun":
-    set tab completions for position 1 to "firerate", "damage", "recoil", "mag", "ammo" and "mag2"
+    set tab completions for position 1 to "firerate", "damage", "recoil", "mag", "ammo", "gun" and "mag2"
         
 command /guninfo:
     trigger:
@@ -258,8 +260,10 @@ command /guninfo:
         set {_mag} to data tag "gun:mag" of {_item}
         set {_ammo} to data tag "gun:ammo" of {_item}
         set {_mag2} to data tag "gun:mag2" of {_item}
+        set {_id} to data tag "gun:id" of {_item}
 
         send "&8&m----------&r &6&lGUN INFO &8&m----------"
+        send "&eID: &f%{_id}%"
         send "&eDamage: &f%{_damage}%"
         send "&eFirerate: &f%{_firerate}% ticks"
         send "&eRecoil: &f%{_recoil}%"
