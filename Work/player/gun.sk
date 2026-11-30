@@ -107,6 +107,7 @@ on right click with honeycomb:
         play sound "sound:sound.gun.%{_id}%" with volume {_volume} to loop-player
             
 # Projectile
-    shoot snowball from player at speed 8
+    shoot snowball from player at speed 5
+    set gravity of last shot projectile to false
             
     send "pass"
