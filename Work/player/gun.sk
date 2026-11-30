@@ -87,6 +87,7 @@ on right click with honeycomb:
 
 # Ammo Remove
     set {_mag2} to {_mag2} - 1
+    set data tag "gun:mag2" to {_mag2}
     set {_mag} to data tag "gun:mag" of {_item}
     send action bar "%{_mag2}%/%{_mag}%"
     
