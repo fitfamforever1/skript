@@ -112,12 +112,17 @@ on right click with honeycomb:
     
 # Recoil
     set {_recoil} to data tag "gun:recoil" of {_item}
-    set {_pitch} to pitch of player
-    subtract {_recoil} from {_pitch}
+    set {_steps} to 5
+    set {_step} to {_recoil} / {_steps}
     
-    if {_pitch} < -90:
-        set {_pitch} to -90
-        
-    set player's pitch to {_pitch}
+    loop {_steps} times:
+        set {_pitch} to pitch of player
+        subtract {_step} from {_pitch}
+    
+        if {_pitch} < -90:
+            set {_pitch} to -90
+    
+        set player's pitch to {_pitch}
+        wait 1 tick
             
     send "pass"
