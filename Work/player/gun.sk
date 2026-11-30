@@ -105,7 +105,11 @@ on right click with honeycomb:
             set {_volume} to 0
         
         play sound "sound:sound.gun.%{_id}%" with volume {_volume} to loop-player
-            
+          
+# Projectile
+    shoot snowball from player at speed 1
+    set gravity of last shot projectile to false
+    
 # Recoil
     set {_recoil} to data tag "gun:recoil" of {_item}
     set {_pitch} to pitch of player
@@ -113,10 +117,7 @@ on right click with honeycomb:
     
     if {_pitch} < -90:
         set {_pitch} to -90
+        
     set player's pitch to {_pitch}
-          
-# Projectile
-    shoot snowball from player at speed 1
-    set gravity of last shot projectile to false
             
     send "pass"
