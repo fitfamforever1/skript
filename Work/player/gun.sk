@@ -118,7 +118,7 @@ on shoot:
         wait 3 seconds
         delete event-projectile
         
-function displayDamage(victim: entity, damage: number):
+function displayDamage(victim: entity, damage: number, instant: boolean):
     set {_theta} to random number between 0 and 360
     set {_phi} to random number between 0 and 180
     set {_offsetX} to sin({_phi}) * cos({_theta})
@@ -135,18 +135,25 @@ function displayDamage(victim: entity, damage: number):
     set billboard of {_display} to center
     set interpolation duration of {_display} to 2 ticks
     set text of {_display} to "<##FF2400>%round({_damage})%"
+    if {_instant} is true:
+        set text of {_display} to "<##FF2400>💀"
     wait 1 second
     kill {_display}
         
 on damage:
     if projectile is an snowball:
         set {_temp} to number data tag "ammo:damage" of projectile
-        displayDamage(victim, {_temp})
+        displayDamage(victim, {_temp}, false)
         set {_temp} to {_temp} / 2
         damage victim by {_temp}
         
 on projectile hit:
     if victim is set:
         if distance between projectile and eye location of victim < 0.5:
+            displayDamage(victim, {_temp}, true)
             kill victim
+            
+on death:
+    if victim is not player:
+        displayDamage(victim, {_temp}, true)
         
