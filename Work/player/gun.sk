@@ -128,3 +128,9 @@ on projectile hit:
     delete projectile
     set {_temp} to number data tag "ammo:damage" of projectile
     broadcast "%{_temp}%"
+    
+on shoot:
+    if projectile is an snowball:
+        wait 3 seconds
+        delete event-projectile
+        send "clear"
