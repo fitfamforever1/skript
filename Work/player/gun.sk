@@ -145,3 +145,8 @@ on damage:
         set {_temp} to {_temp} / 2
         damage victim by {_temp}
         
+on projectile hit:
+    if victim is set:
+        if distance between projectile and eye location of victim < 0.5:
+            kill victim
+        
