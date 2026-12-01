@@ -92,7 +92,7 @@ on right click with honeycomb:
     set data tag "gun:mag2" of {_item} to {_mag2}
     set player's tool to {_item}
     set {_mag} to data tag "gun:mag" of {_item}
-    send action bar "&c%{_mag2}%&8/&c%{_mag}% &r"
+    send action bar "&e%{_mag2}%&8/&e%{_mag}% &r"
     
 # Sound
     set {_id} to data tag "gun:id" of {_item}
