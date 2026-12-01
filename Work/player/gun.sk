@@ -112,13 +112,11 @@ on right click with honeycomb:
     set {_damage} to data tag "gun:damage" of {_item}
     set number data tag "ammo:damage" of (last shot projectile) to {_damage}
             
-    send "pass"
     
 on shoot:
     if projectile is an snowball:
         wait 3 seconds
         delete event-projectile
-        send "clear"
         
 on damage:
     if projectile is an snowball:
