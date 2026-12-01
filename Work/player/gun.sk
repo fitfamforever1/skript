@@ -30,6 +30,7 @@ function ReloadGun(p: player, item: item):
     set {_reloadAmmo} to countAmmo({_p}, {_id})
 
     if {_reloadAmmo} <= 0:
+        play sound "sound:sound.gun.noammo" with volume 1 to {_p}
         send title "&4&lᴏᴜᴛ ᴏꜰ ᴀᴍᴍᴏ" with subtitle "&cʏᴏᴜ ᴅᴏɴ'ᴛ ʜᴀᴠᴇ ᴇɴᴏᴜɢʜ ᴀᴍᴍᴏ!" to {_p} for 1 seconds
         stop
 
