@@ -136,7 +136,7 @@ function displayDamage(victim: entity, damage: number, instant: boolean):
     set interpolation duration of {_display} to 2 ticks
     set text of {_display} to "<##FF2400>%round({_damage})%"
     if {_instant} is true:
-        set text of {_display} to "<##FF2400>💀"
+        set text of {_display} to "<##8b0000>💀"
     wait 1 second
     kill {_display}
         
