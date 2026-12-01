@@ -121,4 +121,5 @@ on shoot:
 on damage:
     if projectile is an snowball:
         set {_temp} to number data tag "ammo:damage" of projectile
+        set {_temp} to {_temp} / 2
         damage victim by {_temp}
