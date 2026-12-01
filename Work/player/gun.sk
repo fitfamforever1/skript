@@ -137,6 +137,7 @@ function displayDamage(victim: entity, damage: number, instant: boolean):
     set text of {_display} to "<##FF2400>%round({_damage})%"
     if {_instant} is true:
         set text of {_display} to "<##8b0000>💀"
+        set transformation translation of {_display} to vector from -0.5, -0.5, -0.5
     wait 1 second
     kill {_display}
         
@@ -150,7 +151,6 @@ on damage:
 on projectile hit:
     if victim is set:
         if distance between projectile and eye location of victim < 0.5:
-            displayDamage(victim, {_temp}, true)
             kill victim
             
 on death:
