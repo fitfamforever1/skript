@@ -118,8 +118,30 @@ on shoot:
         wait 3 seconds
         delete event-projectile
         
+function displayDamage(victim: entity, damage: number):
+    set {_theta} to random number between 0 and 360
+    set {_phi} to random number between 0 and 180
+    set {_offsetX} to sin({_phi}) * cos({_theta})
+    set {_offsetY} to cos({_phi})
+    set {_offsetZ} to sin({_phi}) * sin({_theta})
+    set {_loc} to location of {_victim}
+    add 1 to y-coordinate of {_loc}
+    add {_offsetX} to x-coordinate of {_loc}
+    add {_offsetY} to y-coordinate of {_loc}
+    add {_offsetZ} to z-coordinate of {_loc}
+    spawn text display at {_loc}
+    set {_display} to last spawned text display
+    set color of {_display} to rgb(0, 0, 0, 0)
+    set billboard of {_display} to center
+    set interpolation duration of {_display} to 2 ticks
+    set text of {_display} to "<##FF2400>%round({_damage})%"
+    wait 1 second
+    kill {_display}
+        
 on damage:
     if projectile is an snowball:
         set {_temp} to number data tag "ammo:damage" of projectile
+        displayDamage(victim, {_temp})
         set {_temp} to {_temp} / 2
         damage victim by {_temp}
+        
