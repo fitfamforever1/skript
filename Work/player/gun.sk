@@ -136,4 +136,4 @@ on shoot:
 on damage:
     if projectile is an snowball:
         set {_temp} to number data tag "ammo:damage" of projectile
-        broadcast "%{_temp}%"
+        damage victim by {_temp}
