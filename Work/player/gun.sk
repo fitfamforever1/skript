@@ -111,21 +111,8 @@ on right click with honeycomb:
     set gravity of last shot projectile to false
     set {_damage} to data tag "gun:damage" of {_item}
     set number data tag "ammo:damage" of (last shot projectile) to {_damage}
-    
-# Recoil
-    set {_recoil} to data tag "gun:recoil" of {_item}
-    set {_pitch} to pitch of player
-    subtract {_recoil} from {_pitch}
-    
-    if {_pitch} < -90:
-        set {_pitch} to -90
-        
-    set player's pitch to {_pitch}
             
     send "pass"
-    
-on projectile hit:
-    delete projectile
     
 on shoot:
     if projectile is an snowball:
