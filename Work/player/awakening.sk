@@ -1,3 +1,6 @@
+function prefix() :: text:
+    return "&8[<##57DE3F>ꜱᴛᴀᴛ&8]&7 "
+
 function reset(p: player):
     set number data tag "playerstat:lvl" of {_p} to 1
     
