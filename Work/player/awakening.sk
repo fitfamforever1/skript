@@ -1,0 +1,189 @@
+function reset(p: player):
+    set number data tag "playerstat:lvl" of {_p} to 1
+    
+    set number data tag "playerstat:mana" of {_p} to 100
+    set number data tag "current:mana" of {_p} to 100
+    
+    set number data tag "playerstat:regen" of {_p} to 1
+    set number data tag "playerstat:power" of {_p} to 10
+    set number data tag "playerstat:resistance" of {_p} to 5
+    
+function realmStage(p: player) :: text:
+    set {_level} to number data tag "playerstat:lvl" of {_p}
+    set {_rank} to floor(({_level} - 1) / 5) + 1
+
+    if {_rank} is 1:
+        set {_rankText} to "ᴀᴘᴘʀᴇɴᴛɪᴄᴇ ᴍᴀɢᴇ"
+    else if {_rank} is 2:
+        set {_rankText} to "ɴᴏᴠɪᴄᴇ ᴍᴀɢᴇ"
+    else if {_rank} is 3:
+        set {_rankText} to "ɪɴᴛᴇʀᴍᴇᴅɪᴀᴛᴇ ᴍᴀɢᴇ"
+    else if {_rank} is 4:
+        set {_rankText} to "ᴀᴅᴠᴀɴᴄᴇᴅ ᴍᴀɢᴇ"
+    else if {_rank} is 5:
+        set {_rankText} to "ᴍᴀꜱᴛᴇʀ ᴍᴀɢᴇ"
+    else if {_rank} is 6:
+        set {_rankText} to "ɢʀᴀɴᴅᴍᴀꜱᴛᴇʀ ᴍᴀɢᴇ"
+    else if {_rank} is 7:
+        set {_rankText} to "ᴀʀᴄʜᴍᴀɢᴇ"
+    else if {_rank} is 8:
+        set {_rankText} to "ᴍᴀɢᴜꜱ"
+
+    set text data tag "playerstat:rank" of {_p} to {_rankText}
+
+    return "%{_rankText}%"
+    
+function levelUp(p: player):
+    set {_level} to number data tag "playerstat:lvl" of {_p}
+    set {_rank} to floor(({_level} - 1) / 5)
+
+    set number data tag "playerstat:mana" of {_p} to 100 + ({_level} * 15) + ({_rank} * 75)
+
+    set number data tag "playerstat:regen" of {_p} to 1 + ({_level} * 0.1) + ({_rank} * 0.5)
+    set number data tag "playerstat:power" of {_p} to 10 + ({_level} * 2) + ({_rank} * 10)
+    set number data tag "playerstat:resistance" of {_p} to 5 + ({_level} * 1) + ({_rank} * 5)
+    
+    set number data tag "current:mana" of {_p} to number data tag "playerstat:mana" of {_p}
+
+function stat(p: player):
+    set {_mana} to number data tag "playerstat:mana" of {_p}
+    set {_regen} to number data tag "playerstat:regen" of {_p}
+    set {_power} to number data tag "playerstat:power" of {_p}
+    set {_resistance} to number data tag "playerstat:resistance" of {_p}
+
+    loop helmet of {_p}, chestplate of {_p}, leggings of {_p} and boots of {_p}:
+        if loop-value is not air:
+            if levelReq({_p}, loop-value) is true:
+                add number data tag "itemstat:mana" of loop-value to {_mana}
+                add number data tag "itemstat:regen" of loop-value to {_regen}
+                add number data tag "itemstat:power" of loop-value to {_power}
+                add number data tag "itemstat:resistance" of loop-value to {_resistance}
+
+    set {_item} to {_p}'s tool
+    if {_item} is not air:
+        if levelReq({_p}, {_item}) is true:
+            set {_itemType} to data tag "itemstat:type" of {_item}
+            if {_itemType} is "wand", "staff" or "tome":
+                add number data tag "itemstat:mana" of {_item} to {_mana}
+                add number data tag "itemstat:regen" of {_item} to {_regen}
+                add number data tag "itemstat:power" of {_item} to {_power}
+                add number data tag "itemstat:resistance" of {_item} to {_resistance}
+
+    set number data tag "stat:mana" of {_p} to {_mana}
+    set number data tag "stat:regen" of {_p} to {_regen}
+    set number data tag "stat:power" of {_p} to {_power}
+    set number data tag "stat:resistance" of {_p} to {_resistance}
+    
+
+function levelReq(p: player, item: item) :: boolean:
+    set {_playerLevel} to number data tag "playerstat:lvl" of {_p}
+    set {_itemLevel} to number data tag "itemstat:level" of {_item}
+    if {_playerLevel} >= {_itemLevel}:
+        return true
+    return false
+    
+function actionBar(p: player):
+    set {_maxMana} to number data tag "stat:mana" of {_p}
+    set {_curMana} to number data tag "current:mana" of {_p}
+
+    send action bar "<##0096FF>%{_curMana}%&8/<##0096FF>%{_maxMana}%" to {_p}
+    
+function removeMana(p: player, amount: number) :: boolean:
+    set {_current} to number data tag "current:mana" of {_p}
+
+    if {_current} >= {_amount}:
+        set {_current} to {_current} - {_amount}
+        set number data tag "current:mana" of {_p} to {_current}
+        return true
+    else:
+        send "%prefix()%&cɴᴏᴛ ᴇɴᴏᴜɢʜ ᴍᴀɴᴀ." to {_p}
+        return false
+        
+on join:
+    if number data tag "playerstat:lvl" of player is not set:
+        set number data tag "playerstat:lvl" of player to 1
+        reset(player)
+
+    stat(player)
+
+on armor change:
+    wait 1 tick
+    stat(player)
+
+on player's held item change:
+    wait 1 tick
+    stat(player)
+
+command /setlevel <number> [<offlineplayer>]:
+    permission: admin.stat
+    usage: %prefix()%&cᴜsᴀɢᴇ: /setlevel <level> [player]
+    trigger:
+        if arg-2 is set:
+            set {_target} to arg-2
+        else:
+            set {_target} to player
+
+        if {_target} is not online:
+            send "%prefix()%&cᴘʟᴀʏᴇʀ ɴᴏᴛ ꜰᴏᴜɴᴅ ᴏʀ ɴᴏᴛ ᴏɴʟɪɴᴇ." to player
+            stop
+
+        if arg-1 < 1:
+            send "%prefix()%&cʟᴇᴠᴇʟ ᴍᴜsᴛ ʙᴇ 1 ᴏʀ ʜɪɢʜᴇʀ." to player
+            stop
+
+        set number data tag "playerstat:lvl" of {_target} to arg-1
+        levelUp({_target})
+        stat({_target})
+
+        send "%prefix()%&asᴇᴛ &f%{_target}%&a's ʟᴇᴠᴇʟ ᴛᴏ &f%arg-1%&a." to player
+        if {_target} is not player:
+            send "%prefix()%&eʏᴏᴜʀ ʟᴇᴠᴇʟ ᴡᴀs sᴇᴛ ᴛᴏ &f%arg-1%&e ʙʏ ᴀɴ ᴀᴅᴍɪɴ." to {_target}
+            
+command /removemana <number> [<offlineplayer>]:
+    permission: admin.stat
+    usage: %prefix()%&cᴜsᴀɢᴇ: /removemana <amount> [player]
+    trigger:
+        if arg-2 is set:
+            set {_target} to arg-2
+        else:
+            set {_target} to player
+
+        if {_target} is not online:
+            send "%prefix()%&cᴘʟᴀʏᴇʀ ɴᴏᴛ ꜰᴏᴜɴᴅ ᴏʀ ɴᴏᴛ ᴏɴʟɪɴᴇ." to player
+            stop
+
+        if removeMana({_target}, arg-1) is true:
+            send "%prefix()%&9ʀᴇᴍᴏᴠᴇᴅ &f%arg-1%&9 ᴍᴀɴᴀ ꜰʀᴏᴍ &f%{_target}%&9." to player
+        else:
+            send "%prefix()%&c%{_target}% ᴅᴏᴇs ɴᴏᴛ ʜᴀᴠᴇ ᴇɴᴏᴜɢʜ ᴍᴀɴᴀ." to player
+            
+command /stat [<offlineplayer>]:
+    permission: admin.stat
+    permission message: %prefix()%&cYou do not have permission to use this command.
+    usage: %prefix()%&cUsage: /stat [player]
+    trigger:
+        if arg-1 is set:
+            set {_target} to arg-1
+        else:
+            set {_target} to player
+
+        if {_target} is not online:
+            send "%prefix()%&cᴘʟᴀʏᴇʀ ɴᴏᴛ ꜰᴏᴜɴᴅ ᴏʀ ɴᴏᴛ ᴏɴʟɪɴᴇ." to player
+            stop
+
+        stat({_target})
+        realmStage({_target})
+
+        send "%prefix()%&8&m--------------------------------&r" to player
+        send "%prefix()%&7ᴘʟᴀʏᴇʀ&8: &f%{_target}%" to player
+        send "%prefix()%&7ᴍᴀɢᴇ ʀᴀɴᴋ&8: &f%data tag "playerstat:rank" of {_target}%" to player
+        send "%prefix()%&7ʟᴇᴠᴇʟ&8: &f%data tag "playerstat:lvl" of {_target}%" to player
+        send "%prefix()%&8&m--------------------------------&r" to player
+
+        send "%prefix()%&7ᴍᴀɢɪᴄ ᴘᴏᴡᴇʀ&8: &f%data tag "stat:power" of {_target}%" to player
+        send "%prefix()%&7ᴍᴀɢɪᴄ ʀᴇꜱɪꜱᴛᴀɴᴄᴇ&8: &f%data tag "stat:resistance" of {_target}%" to player
+        send "%prefix()%&7ᴍᴀɴᴀ ʀᴇɢᴇɴᴇʀᴀᴛɪᴏɴ&8: &f%data tag "stat:regen" of {_target}%" to player
+        send "%prefix()%&8&m--------------------------------&r" to player
+
+        send "%prefix()%&7Mana&8: &f%data tag "current:mana" of {_target}%&8/&f%data tag "stat:mana" of {_target}%" to player
+        send "%prefix()%&8&m--------------------------------&r" to player
